@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SettleLoan - India's Premier Loan Settlement Company</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f1f5f9;
+        }
+
+        /* Top Bar Styles */
+        .top-bar {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .top-bar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-info span {
+            margin-right: 20px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        .social-links a {
+            color: white;
+            margin-left: 15px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--light-gray);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+  list-style: none;
+  display: flex;
+  gap: 5px;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links a {
+  text-decoration: none;
+  padding: 10px 15px;
+  color: #000;
+  display: block;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  min-width: 180px;
+  z-index: 10;
+}
+
+.dropdown-menu li a {
+  padding: 10px;
+  white-space: nowrap;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li a:hover {
+  background-color: #f0f0f0;
+}
+
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        /* about hero */
+        .about-hero {
+  background-image: url('image/bg.jpg'); /* Replace with your actual image path */
+  background-size: cover;
+  background-position: center;
+  height: 250px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-overlay {
+  background-color: rgba(0, 0, 0, 0.4); /* dark transparent overlay */
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-overlay h1 {
+  color: white;
+  font-size: 48px;
+  font-weight: bold;
+  margin: 0;
+}
+/* vehicle-loan-info */
+.vehicle-loan-info {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.vehicle-loan-info p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333;
+  max-width: 900px;
+  margin: 0 auto;
+}
+/* vehicle-settlement-section */
+.vehicle-settlement-section {
+  padding: 50px 20px;
+  background-color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.settlement-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: flex-start;
+}
+
+.image-container {
+  flex: 1 1 45%;
+}
+
+.image-container img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.text-container {
+  flex: 1 1 50%;
+}
+
+.text-container h3 {
+  font-size: 20px;
+  color: #000;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.text-container p {
+  font-size: 15px;
+  color: #333;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+/* vehicle-benefits-section  */
+.vehicle-benefits-section {
+  padding: 50px 20px;
+  background-color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.benefits-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.benefits-text {
+  flex: 1 1 55%;
+}
+
+.benefits-text h3 {
+  font-size: 20px;
+  color: #000;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.benefits-text p {
+  font-size: 15px;
+  color: #333;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.benefits-image {
+  flex: 1 1 40%;
+}
+
+.benefits-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+/* whats-next-section */
+.whats-next-section {
+  padding: 50px 20px;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+}
+
+.whats-next-box {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 40px 30px;
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+}
+
+.whats-next-box h3 {
+  font-size: 22px;
+  font-weight: bold;
+  color: #000;
+  margin-bottom: 20px;
+}
+
+.whats-next-box p {
+  font-size: 16px;
+  color: #333;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.whats-next-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 25px;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.apply-btn {
+  background-color: #00995e;
+  color: #fff;
+}
+
+.apply-btn:hover {
+  background-color: #007a4c;
+}
+
+.video-btn {
+  background-color: #fff;
+  color: #00995e;
+  border: 1px solid #ddd;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.video-btn:hover {
+  background-color: #f2f2f2;
+}
+
+    /* footer */
+    .site-footer {
+  background-color: #0f172a;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 60px 40px;
+  border-bottom: 1px solid #1e293b;
+}
+
+.footer-column {
+  flex: 1 1 220px;
+  margin: 20px;
+}
+
+.footer-column h4 {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+  color: #d1d5db;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-column ul li a:hover {
+  text-decoration: underline;
+  color: #38bdf8;
+}
+
+.footer-column p {
+  font-size: 14px;
+  margin: 6px 0;
+  color: #d1d5db;
+}
+
+.social-icons a {
+  color: #fff;
+  font-size: 16px;
+  margin-right: 10px;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #38bdf8;
+}
+
+.app-buttons img {
+  height: 40px;
+  margin-right: 10px;
+  margin-top: 10px;
+}
+
+.footer-disclaimer {
+  padding: 30px 40px;
+  background-color: #1e293b;
+  font-size: 13px;
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+.footer-disclaimer .highlight {
+  color: #10b981;
+  font-weight: 500;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: #0f172a;
+  font-size: 14px;
+  flex-wrap: wrap;
+  border-top: 1px solid #1e293b;
+}
+
+.footer-bottom .bottom-links a {
+  color: #38bdf8;
+  text-decoration: none;
+  margin: 0 8px;
+}
+
+.footer-bottom .bottom-links span {
+  color: #6b7280;
+}
+
+
+        /* Animation */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero-buttons, .features {
+                justify-content: center;
+            }
+
+            .hero p {
+                margin: 0 auto 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar-container {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .contact-info span {
+                margin-right: 10px;
+                margin-bottom: 5px;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px 0;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .features {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 12px 20px;
+            }
+        }
+.floating-buttons {
+    position: fixed;
+    right: 10px;
+    bottom: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 999;
+  }
+
+  .floating-buttons a {
+    background-color: #f97316; /* orange */
+    color: white;
+    padding: 10px 12px;
+    text-decoration: none;
+    font-size: 20px;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+
+  .floating-buttons .email-btn {
+    background-color: #f97316;
+  }
+
+  .floating-buttons .call-btn {
+    background-color: #f97316;
+  }
+
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> Call us Tollfree: 1800-309-1902</span>
+                <span><i class="fas fa-envelope"></i> Email: info@settleloan.in</span>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+         <!-- Floating Contact Buttons -->
+         <div class="floating-buttons">
+            <a href="#" class="email-btn">✉️</a>
+            <a href="#" class="call-btn">📞</a>
+          </div>
+
+<!-- Header -->
+<header>
+    <div class="header-container">
+        <a href="#" class="logo">SETTLE<span>LOAN</span></a>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+
+            <li class="dropdown">
+                <a href="#">Services</a>
+                <ul class="dropdown-menu">
+                  <li><a href="Personal Loan Settlement.html">Personal Loan Settlement</a></li>
+                  <li><a href="Credit Card Loan Settlement.html">Credit Card Loan Settlement</a></li>
+                  <li><a href="Anti-Harassment Service.html">Anti-Harassment Service</a></li>
+                  <li><a href="Credit Score Builder.html">Credit Score Builder</a></li>
+                  <li><a href="Home Loan Settlement.html">Home Loan Settlement</a></li>
+                  <li><a href="Vehicle Loan Settlement.html">Vehicle Loan Settlement</a></li>
+                  <li><a href="Education Loan Settlement.html">Education Loan Settlement</a></li>
+              </ul>
+            </li>
+
+            <li class="dropdown">
+                <a href="#">Categories</a>
+                <ul class="dropdown-menu">
+                  <li><a href="One Time Settlement.html">One Time Settlement (OTS)</a></li>
+                  <li><a href="OTS With Credit Clearance.html">OTS With Credit Clearance</a></li>
+                  <li><a href="Structured Settlement.html">Structured Settlement</a></li>
+                  <li><a href="Structured Settlement With Cleared Clearance.html">Structured Settlement With Cleared Clearance</a></li>
+                  <li><a href="Moratorium Period Settlement.html">Moratorium Period Settlement</a></li>
+                  <li><a href="Reversed dues Settlement.html">Reversed dues Settlement</a></li>
+                  <li><a href="Statute Barred Settlement.html">Statute Barred Settlement</a></li>
+                  <li><a href="Prepayment Settlement.html">Prepayment Settlement</a></li>
+              </ul>
+            </li>
+                <li><a href="Testimonials.html">Testimonials</a></li>
+                
+                <li><a href="Careers.html">Careers</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+        </ul>
+
+        <button class="mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</header>
+
+    <!-- about hero -->
+    <section class="about-hero">
+        <div class="about-overlay">
+          <h1>Vehicle Loan Settlement</h1>
+        </div>
+      </section>
+      <!-- vehicle-loan-info -->
+      <section class="vehicle-loan-info">
+        <p>
+          A vehicle loan Settlement is the total amount needed to "settle", or completely payoff an existing vehicle loan.
+          Vehicle loan Settlement is another term for what is commonly referred to as the payoff amount. vehicle loan
+          Settlements are normally time-sensitive quotations and the amount of a Settlement can vary from day to day.
+        </p>
+      </section>
+      <!-- vehicle-settlement-section -->
+      <section class="vehicle-settlement-section">
+        <div class="settlement-container">
+          <div class="image-container">
+            <img src="image/vl1.jpg" alt="Vehicle Loan Settlement Image">
+          </div>
+          <div class="text-container">
+            <h3>Key Aspects of Vehicle Loan Settlement</h3>
+            <p>
+              The borrower settles the outstanding balance on the auto loan as specified in the loan agreement, often in a single payment or over installments. This payment fully discharges the lender’s debt.
+            </p>
+            <p>
+              To avoid paying interest and get full ownership of the vehicle sooner, some borrowers opt to pay off their auto loan before the specified term expires. Reviewing the loan terms is necessary to see if there are any fines or penalties for paying off the loan early.
+            </p>
+            <p>
+              The lender releases the lien on the vehicle after receiving the entire loan Settlement amount. This enables the title of the vehicle to be transferred to the borrower, proving full ownership.
+            </p>
+            <p>
+              The lender gives proof of the debt Settlement and the borrower’s unequivocal ownership of the vehicle, such as a lien release or satisfaction letter. These records are crucial for reference purposes in the future and for the eventual sale of the car.
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- vehicle-benefits-section  -->
+      <section class="vehicle-benefits-section">
+        <div class="benefits-container">
+          <div class="benefits-text">
+            <h3>Benefits of Vehicle Loan Settlement</h3>
+            <p>
+              When a vehicle loan is paid off, the borrower acquires full ownership of the vehicle and is free from any further financial responsibilities.
+            </p>
+            <p>
+              The monthly financial stress of loan payments is removed when the auto loan is paid off, resulting in higher cash flow and possibly bettering overall financial health.
+            </p>
+            <p>
+              Early loan repayment can save on interest over the course of the loan.
+            </p>
+            <p>
+              It is important to review the loan agreement and speak with the lender to fully understand any specific terms, conditions, or costs related to early repayment before moving forward with a vehicle loan Settlement. This makes sure that the loan terms are followed and the Settlement process goes off without a hitch.
+            </p>
+          </div>
+          <div class="benefits-image">
+            <img src="image/vl2.jpg" alt="Vehicle Loan Settlement Benefits Image">
+          </div>
+        </div>
+      </section>
+      <!-- whats-next-section -->
+      <section class="whats-next-section">
+        <div class="whats-next-box">
+          <h3>What's next?</h3>
+          <p>
+            If you need help with settling a Vehicle loan, then Settle Loan is here to help! No matter what your situation is,
+            we can negotiate a Settlement that works for you. You may be eligible to settle your loans as soon as within 90–120
+            days of signing the agreement, so apply now and start getting debt relief ASAP!
+          </p>
+          <div class="whats-next-buttons">
+            <a href="#" class="btn apply-btn">APPLY NOW ➜</a>
+            <a href="#" class="btn video-btn">Video Meet</a>
+          </div>
+        </div>
+      </section>
+            
+      
+                            <!-- footer -->
+                            <footer class="site-footer">
+                                <div class="footer-top">
+                                  <div class="footer-column">
+                                    <h4>RESOURCES</h4>
+                                    <ul>
+                                      <li><a href="#">Personal Loan</a></li>
+                                      <li><a href="#">Credit Card Loan</a></li>
+                                      <li><a href="#">Gold Loan</a></li>
+                                      <li><a href="#">Low CIBIL Score Loan</a></li>
+                                    </ul>
+                                  </div>
+                              
+                                  <div class="footer-column">
+                                    <h4>SITELINKS</h4>
+                                    <ul>
+                                      <li><a href="#">Home</a></li>
+                                      <li><a href="#">About Us</a></li>
+                                      <li><a href="#">FAQ's</a></li>
+                                      <li><a href="#">Testimonials</a></li>
+                                      
+                                      <li><a href="#">Contact Us</a></li>
+                                      <li><a href="#">Careers</a></li>
+                                    </ul>
+                                  </div>
+                              
+                                  <div class="footer-column">
+                                    <h4>SERVICES</h4>
+                                    <ul>
+                                      <li><a href="#">Personal Loan Settlement</a></li>
+                                      <li><a href="#">Credit Card Loan Settlement</a></li>
+                                      <li><a href="#">Anti-Harassment Service</a></li>
+                                      <li><a href="#">Credit Score Builder</a></li>
+                                      <li><a href="#">Home Loan Settlement</a></li>
+                                      <li><a href="#">Vehicle Loan Settlement</a></li>
+                                      <li><a href="#">Education Loan Settlement</a></li>
+                                    </ul>
+                                  </div>
+                              
+                                  <div class="footer-column">
+                                    <h4>CONTACT INFO</h4>
+                                    <p><strong>Tollfree:</strong> 1800–309–1902</p>
+                                    <p><strong>Email id:</strong> info@settleloan.in</p>
+                              
+                                    <h4>WE ARE SOCIAL</h4>
+                                    <div class="social-icons">
+                                      <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                      <a href="#"><i class="fab fa-instagram"></i></a>
+                                      <a href="#"><i class="fab fa-star"></i></a>
+                                      <a href="#"><i class="fab fa-youtube"></i></a>
+                                    </div>
+                              
+                                    <h4>DOWNLOAD OUR APP</h4>
+                                    <div class="app-buttons">
+                                      <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+                                      <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store">
+                                    </div>
+                                  </div>
+                                </div>
+                              
+                                <div class="footer-disclaimer">
+                                  <p>Disclaimer: Loan Settlement is at the discretion of the lenders and only they can issue settlement letters. We provide legal support and do not have any authority to issue such letters. Not all debts are eligible for loan settlement. You should consider loan settlement only if you are in financial distress and unable to pay your loan EMIs.</p>
+                                  <p>Settleloan.in is committed to following the highest standards of governance in managing client information and providing professional support to our clients. In this endeavour, we work with several organizations to meet globally recognized norms. These include:
+                                    <span class="highlight">CISA audit - TUV-SUD</span> |
+                                    <span class="highlight">Credit Information - Experian</span> |
+                                    <span class="highlight">Escrow Management - Orbis</span>
+                                  </p>
+                                </div>
+                              
+                                <div class="footer-bottom">
+                                  <p>© Lexresolve Services Private Limited. All Rights reserved.</p>
+                                  <div class="bottom-links">
+                                    <a href="#">Terms & Conditions</a>
+                                    <span>|</span>
+                                    <a href="#">Privacy Policy</a>
+                                  </div>
+                                </div>
+                              </footer>
+                            </body>
+                            </html>

@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SettleLoan - India's Premier Loan Settlement Company</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f1f5f9;
+        }
+
+        /* Top Bar Styles */
+        .top-bar {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .top-bar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-info span {
+            margin-right: 20px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        .social-links a {
+            color: white;
+            margin-left: 15px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--light-gray);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+  list-style: none;
+  display: flex;
+  gap: 5px;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links a {
+  text-decoration: none;
+  padding: 10px 15px;
+  color: #000;
+  display: block;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  min-width: 180px;
+  z-index: 10;
+}
+
+.dropdown-menu li a {
+  padding: 10px;
+  white-space: nowrap;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li a:hover {
+  background-color: #f0f0f0;
+}
+
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        /* about hero */
+        .about-hero {
+  background-image: url('image/bg.jpg'); /* Replace with your actual image path */
+  background-size: cover;
+  background-position: center;
+  height: 250px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-overlay {
+  background-color: rgba(0, 0, 0, 0.4); /* dark transparent overlay */
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-overlay h1 {
+  color: white;
+  font-size: 48px;
+  font-weight: bold;
+  margin: 0;
+}
+/* debt-free-section */
+.debt-free-section {
+  padding: 40px 20px;
+  text-align: center;
+  background-color: #ffffff;
+}
+
+.debt-free-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.debt-free-container h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.debt-free-container p {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.debt-free-container hr {
+  border: none;
+  height: 1px;
+  background-color: #e5e7eb;
+}
+/* loan-tips-section */
+.loan-tips-section {
+  text-align: center;
+  padding: 50px 20px;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fff;
+}
+
+.section-title {
+  font-size: 22px;
+  color: #1a1a1a;
+  font-weight: bold;
+  margin-bottom: 40px;
+}
+
+.loan-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.tip-card {
+  padding: 20px;
+  text-align: center;
+}
+
+.tip-card img {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 15px;
+}
+
+.tip-card h3 {
+  font-size: 17px;
+  color: #000;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.tip-card p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+}
+/* loan-info-section */
+.loan-info-section {
+  background-color: #f7f7f7;
+  padding: 40px 20px;
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.loan-info-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.loan-info-container p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 25px;
+  border-radius: 3px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.apply-btn {
+  background-color: #00995e;
+  color: #fff;
+}
+
+.apply-btn:hover {
+  background-color: #007f4e;
+}
+
+.video-btn {
+  background-color: #fff;
+  color: #000;
+  border: 1px solid #ddd;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.video-btn:hover {
+  background-color: #f0f0f0;
+}
+
+
+/* footer */
+.site-footer {
+background-color: #0f172a;
+color: #fff;
+font-family: Arial, sans-serif;
+}
+
+.footer-top {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+padding: 60px 40px;
+border-bottom: 1px solid #1e293b;
+}
+
+.footer-column {
+flex: 1 1 220px;
+margin: 20px;
+}
+
+.footer-column h4 {
+font-size: 16px;
+font-weight: bold;
+margin-bottom: 15px;
+color: #fff;
+}
+
+.footer-column ul {
+list-style: none;
+padding: 0;
+}
+
+.footer-column ul li {
+margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+color: #d1d5db;
+text-decoration: none;
+font-size: 14px;
+}
+
+.footer-column ul li a:hover {
+text-decoration: underline;
+color: #38bdf8;
+}
+
+.footer-column p {
+font-size: 14px;
+margin: 6px 0;
+color: #d1d5db;
+}
+
+.social-icons a {
+color: #fff;
+font-size: 16px;
+margin-right: 10px;
+display: inline-block;
+transition: 0.3s;
+}
+
+.social-icons a:hover {
+color: #38bdf8;
+}
+
+.app-buttons img {
+height: 40px;
+margin-right: 10px;
+margin-top: 10px;
+}
+
+.footer-disclaimer {
+padding: 30px 40px;
+background-color: #1e293b;
+font-size: 13px;
+color: #d1d5db;
+line-height: 1.6;
+}
+
+.footer-disclaimer .highlight {
+color: #10b981;
+font-weight: 500;
+}
+
+.footer-bottom {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 20px 40px;
+background-color: #0f172a;
+font-size: 14px;
+flex-wrap: wrap;
+border-top: 1px solid #1e293b;
+}
+
+.footer-bottom .bottom-links a {
+color: #38bdf8;
+text-decoration: none;
+margin: 0 8px;
+}
+
+.footer-bottom .bottom-links span {
+color: #6b7280;
+}
+
+
+   /* Animation */
+   @keyframes float {
+       0% {
+           transform: translateY(0px);
+       }
+       50% {
+           transform: translateY(-15px);
+       }
+       100% {
+           transform: translateY(0px);
+       }
+   }
+
+   /* Responsive Design */
+   @media (max-width: 992px) {
+       .hero-container {
+           flex-direction: column;
+           text-align: center;
+       }
+
+       .hero-content {
+           padding-right: 0;
+           margin-bottom: 40px;
+       }
+
+       .hero h1 {
+           font-size: 40px;
+       }
+
+       .hero-buttons, .features {
+           justify-content: center;
+       }
+
+       .hero p {
+           margin: 0 auto 30px;
+       }
+   }
+
+   @media (max-width: 768px) {
+       .top-bar-container {
+           flex-direction: column;
+           gap: 8px;
+       }
+
+       .contact-info span {
+           margin-right: 10px;
+           margin-bottom: 5px;
+       }
+
+       .nav-links {
+           display: none;
+           position: absolute;
+           top: 100%;
+           left: 0;
+           width: 100%;
+           background: white;
+           flex-direction: column;
+           padding: 20px 0;
+           box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+       }
+
+       .nav-links.active {
+           display: flex;
+       }
+
+       .nav-links li {
+           margin: 10px 0;
+       }
+
+       .mobile-toggle {
+           display: block;
+       }
+
+       .hero h1 {
+           font-size: 32px;
+       }
+
+       .hero p {
+           font-size: 16px;
+       }
+
+       .features {
+           flex-direction: column;
+           align-items: center;
+       }
+   }
+
+   @media (max-width: 480px) {
+       .hero-buttons {
+           flex-direction: column;
+       }
+
+       .hero h1 {
+           font-size: 28px;
+       }
+
+       .btn {
+           width: 100%;
+           padding: 12px 20px;
+       }
+   }
+.floating-buttons {
+    position: fixed;
+    right: 10px;
+    bottom: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 999;
+  }
+
+  .floating-buttons a {
+    background-color: #f97316; /* orange */
+    color: white;
+    padding: 10px 12px;
+    text-decoration: none;
+    font-size: 20px;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+
+  .floating-buttons .email-btn {
+    background-color: #f97316;
+  }
+
+  .floating-buttons .call-btn {
+    background-color: #f97316;
+  }
+
+</style>
+</head>
+<body>
+<!-- Top Bar -->
+<div class="top-bar">
+   <div class="top-bar-container">
+       <div class="contact-info">
+           <span><i class="fas fa-phone"></i> Call us Tollfree: 1800-309-1902</span>
+           <span><i class="fas fa-envelope"></i> Email: info@settleloan.in</span>
+       </div>
+       <div class="social-links">
+           <a href="#"><i class="fab fa-facebook-f"></i></a>
+           <a href="#"><i class="fab fa-twitter"></i></a>
+           <a href="#"><i class="fab fa-linkedin-in"></i></a>
+           <a href="#"><i class="fab fa-instagram"></i></a>
+       </div>
+   </div>
+</div>
+     <!-- Floating Contact Buttons -->
+         <div class="floating-buttons">
+            <a href="#" class="email-btn">✉️</a>
+            <a href="#" class="call-btn">📞</a>
+          </div>
+
+<!-- Header -->
+<header>
+<div class="header-container">
+   <a href="#" class="logo">SETTLE<span>LOAN</span></a>
+
+   <ul class="nav-links">
+       <li><a href="index.html">Home</a></li>
+       <li><a href="about.html">About Us</a></li>
+
+       <li class="dropdown">
+           <a href="#">Services</a>
+           <ul class="dropdown-menu">
+            <li><a href="Personal Loan Settlement.html">Personal Loan Settlement</a></li>
+            <li><a href="Credit Card Loan Settlement.html">Credit Card Loan Settlement</a></li>
+            <li><a href="Anti-Harassment Service.html">Anti-Harassment Service</a></li>
+            <li><a href="Credit Score Builder.html">Credit Score Builder</a></li>
+            <li><a href="Home Loan Settlement.html">Home Loan Settlement</a></li>
+            <li><a href="Vehicle Loan Settlement.html">Vehicle Loan Settlement</a></li>
+            <li><a href="Education Loan Settlement.html">Education Loan Settlement</a></li>
+        </ul>
+       </li>
+
+       <li class="dropdown">
+           <a href="#">Categories</a>
+           <ul class="dropdown-menu">
+            <li><a href="One Time Settlement.html">One Time Settlement (OTS)</a></li>
+            <li><a href="OTS With Credit Clearance.html">OTS With Credit Clearance</a></li>
+            <li><a href="Structured Settlement.html">Structured Settlement</a></li>
+            <li><a href="Structured Settlement With Cleared Clearance.html">Structured Settlement With Cleared Clearance</a></li>
+            <li><a href="Moratorium Period Settlement.html">Moratorium Period Settlement</a></li>
+            <li><a href="Reversed dues Settlement.html">Reversed dues Settlement</a></li>
+            <li><a href="Statute Barred Settlement.html">Statute Barred Settlement</a></li>
+            <li><a href="Prepayment Settlement.html">Prepayment Settlement</a></li>
+        </ul>
+       </li>
+
+       <li><a href="#">Testimonials</a></li>
+       
+       <li><a href="#">Careers</a></li>
+       <li><a href="#">Contact</a></li>
+   </ul>
+
+   <button class="mobile-toggle">
+       <i class="fas fa-bars"></i>
+   </button>
+</div>
+</header>
+
+<!-- about hero -->
+<section class="about-hero">
+   <div class="about-overlay">
+     <h1>Home Loan Settlement</h1>
+   </div>
+ </section>
+ <!-- debt-free-section -->
+ <section class="debt-free-section">
+    <div class="debt-free-container">
+      <h2>You can become debt-free sooner than you thought.</h2>
+      <p>
+        Also, You can benefit from a decrease in your EMI as well as cheaper interest rates.
+        Most Importantly it eases your financial burden, giving you peace of mind.
+      </p>
+      <hr />
+    </div>
+  </section>
+  <!-- loan-tips-section -->
+  <section class="loan-tips-section">
+    <h2 class="section-title">Tips for a Smooth Home Credit Loan Settlement Process:</h2>
+    <div class="loan-tips-grid">
+      <div class="tip-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/619/619034.png" alt="Meeting Criteria Icon" />
+        <h3>Meeting the criteria</h3>
+        <p>In order to be eligible for a home credit loan Settlement, you normally need to make enough money each month to cover the payments and keep up a solid payment record.</p>
+      </div>
+      <div class="tip-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/4289/4289011.png" alt="Lump Sum Payment Icon" />
+        <h3>Lump Sum Payment</h3>
+        <p>Make sure that paying off the home credit loan in full is in your best financial interest and that you have the money available to do so.</p>
+      </div>
+      <div class="tip-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/9292/9292805.png" alt="Best Deals Icon" />
+        <h3>Looking for Best Deals</h3>
+        <p>Do extensive research, compare offers from several lenders, and speak with a financial expert for advice catered to your individual circumstances.</p>
+      </div>
+      <div class="tip-card">
+        <img src="image/hl4 (1).png" alt="Other Key Factors Icon" />
+        <h3>Other key factors</h3>
+        <p>Make sure the financial institution you select to settle your house credit loan is reputable. Do extensive research and seek input from other borrowers. Before signing any contracts or agreements, make sure you carefully read them. You should also be informed of any additional costs or expenses related to the Settlement procedure.</p>
+      </div>
+    </div>
+  </section>
+  <!-- loan-info-section -->
+  <section class="loan-info-section">
+    <div class="loan-info-container">
+      <p>
+        Settle loan is a reputable loan Settlement business that provides borrowers with first-rate, dependable services. We assure you of the lowest price and provide consultation. You may rest easy knowing that your loan Settlement will be handled quickly and effectively thanks to our skilled team of paralegals and lawyers. You and our financial and legal advisors will identify the best course of action for your particular requirements. Our knowledgeable team will make every effort to guarantee that you receive the best possible result from your Settlement agreement.
+      </p>
+      <div class="button-group">
+        <a href="#" class="btn apply-btn">APPLY NOW ➜</a>
+        <a href="#" class="btn video-btn">Video Meet</a>
+      </div>
+    </div>
+  </section>
+  
+  
+                    <!-- footer -->
+                    <footer class="site-footer">
+                        <div class="footer-top">
+                          <div class="footer-column">
+                            <h4>RESOURCES</h4>
+                            <ul>
+                              <li><a href="#">Personal Loan</a></li>
+                              <li><a href="#">Credit Card Loan</a></li>
+                              <li><a href="#">Gold Loan</a></li>
+                              <li><a href="#">Low CIBIL Score Loan</a></li>
+                            </ul>
+                          </div>
+                      
+                          <div class="footer-column">
+                            <h4>SITELINKS</h4>
+                            <ul>
+                              <li><a href="#">Home</a></li>
+                              <li><a href="#">About Us</a></li>
+                              <li><a href="#">FAQ's</a></li>
+                              <li><a href="#">Testimonials</a></li>
+                              
+                              <li><a href="#">Contact Us</a></li>
+                              <li><a href="#">Careers</a></li>
+                            </ul>
+                          </div>
+                      
+                          <div class="footer-column">
+                            <h4>SERVICES</h4>
+                            <ul>
+                              <li><a href="#">Personal Loan Settlement</a></li>
+                              <li><a href="#">Credit Card Loan Settlement</a></li>
+                              <li><a href="#">Anti-Harassment Service</a></li>
+                              <li><a href="#">Credit Score Builder</a></li>
+                              <li><a href="#">Home Loan Settlement</a></li>
+                              <li><a href="#">Vehicle Loan Settlement</a></li>
+                              <li><a href="#">Education Loan Settlement</a></li>
+                            </ul>
+                          </div>
+                      
+                          <div class="footer-column">
+                            <h4>CONTACT INFO</h4>
+                            <p><strong>Tollfree:</strong> 1800–309–1902</p>
+                            <p><strong>Email id:</strong> info@settleloan.in</p>
+                      
+                            <h4>WE ARE SOCIAL</h4>
+                            <div class="social-icons">
+                              <a href="#"><i class="fab fa-facebook-f"></i></a>
+                              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                              <a href="#"><i class="fab fa-instagram"></i></a>
+                              <a href="#"><i class="fab fa-star"></i></a>
+                              <a href="#"><i class="fab fa-youtube"></i></a>
+                            </div>
+                      
+                            <h4>DOWNLOAD OUR APP</h4>
+                            <div class="app-buttons">
+                              <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+                              <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store">
+                            </div>
+                          </div>
+                        </div>
+                      
+                        <div class="footer-disclaimer">
+                          <p>Disclaimer: Loan Settlement is at the discretion of the lenders and only they can issue settlement letters. We provide legal support and do not have any authority to issue such letters. Not all debts are eligible for loan settlement. You should consider loan settlement only if you are in financial distress and unable to pay your loan EMIs.</p>
+                          <p>Settleloan.in is committed to following the highest standards of governance in managing client information and providing professional support to our clients. In this endeavour, we work with several organizations to meet globally recognized norms. These include:
+                            <span class="highlight">CISA audit - TUV-SUD</span> |
+                            <span class="highlight">Credit Information - Experian</span> |
+                            <span class="highlight">Escrow Management - Orbis</span>
+                          </p>
+                        </div>
+                      
+                        <div class="footer-bottom">
+                          <p>© Lexresolve Services Private Limited. All Rights reserved.</p>
+                          <div class="bottom-links">
+                            <a href="#">Terms & Conditions</a>
+                            <span>|</span>
+                            <a href="#">Privacy Policy</a>
+                          </div>
+                        </div>
+                      </footer>
+                    </body>
+                    </html>

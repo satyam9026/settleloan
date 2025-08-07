@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SettleLoan - India's Premier Loan Settlement Company</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f1f5f9;
+        }
+
+        /* Top Bar Styles */
+        .top-bar {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .top-bar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-info span {
+            margin-right: 20px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        .social-links a {
+            color: white;
+            margin-left: 15px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--light-gray);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+  list-style: none;
+  display: flex;
+  gap: 5px;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links a {
+  text-decoration: none;
+  padding: 10px 15px;
+  color: #000;
+  display: block;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  min-width: 180px;
+  z-index: 10;
+}
+
+.dropdown-menu li a {
+  padding: 10px;
+  white-space: nowrap;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li a:hover {
+  background-color: #f0f0f0;
+}
+
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        /* about hero */
+        .about-hero {
+  background-image: url('image/bg.jpg'); /* Replace with your actual image path */
+  background-size: cover;
+  background-position: center;
+  height: 250px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-overlay {
+  background-color: rgba(0, 0, 0, 0.4); /* dark transparent overlay */
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-overlay h1 {
+  color: white;
+  font-size: 48px;
+  font-weight: bold;
+  margin: 0;
+}
+/* cibil-score-section */
+.cibil-score-section {
+  padding: 60px 20px;
+  background-color: #fff;
+}
+
+.cibil-heading {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 40px;
+}
+
+.cibil-heading h2 {
+  font-size: 22px;
+  color: #111827;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.cibil-heading p {
+  font-size: 14px;
+  color: #374151;
+}
+
+.cibil-content-box {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: #f5f5f5;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px;
+  border-radius: 8px;
+  gap: 30px;
+  align-items: center;
+}
+
+.cibil-image img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 4px;
+}
+
+.cibil-text {
+  flex: 1;
+}
+
+.cibil-text h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.cibil-text p {
+  font-size: 14px;
+  color: #1e40af;
+  line-height: 1.6;
+}
+/* credit-service-section */
+.credit-service-section {
+  padding: 60px 20px;
+  background-color: #fff;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 22px;
+  color: #111827;
+  font-weight: 700;
+  margin-bottom: 40px;
+}
+
+.service-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.service-item img {
+  width: 80px;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.service-item p {
+  font-size: 14px;
+  color: #1e3a8a;
+  line-height: 1.4;
+}
+/* tips-section */
+.tips-section {
+  background-color: #f3f4f6;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.tips-container {
+  max-width: 720px;
+  text-align: left;
+  color: #111827;
+}
+
+.tips-container h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.tips-container ol {
+  list-style-position: inside;
+  padding-left: 0;
+}
+
+.tips-container li {
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tips-container li strong {
+  color: #000;
+  font-weight: 600;
+}
+
+.tips-buttons {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.btn-green {
+  background-color: #00b341;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-link {
+  font-size: 14px;
+  text-decoration: underline;
+  color: #1f2937;
+}
+
+     /* footer */
+     .site-footer {
+  background-color: #0f172a;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 60px 40px;
+  border-bottom: 1px solid #1e293b;
+}
+
+.footer-column {
+  flex: 1 1 220px;
+  margin: 20px;
+}
+
+.footer-column h4 {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+  color: #d1d5db;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-column ul li a:hover {
+  text-decoration: underline;
+  color: #38bdf8;
+}
+
+.footer-column p {
+  font-size: 14px;
+  margin: 6px 0;
+  color: #d1d5db;
+}
+
+.social-icons a {
+  color: #fff;
+  font-size: 16px;
+  margin-right: 10px;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #38bdf8;
+}
+
+.app-buttons img {
+  height: 40px;
+  margin-right: 10px;
+  margin-top: 10px;
+}
+
+.footer-disclaimer {
+  padding: 30px 40px;
+  background-color: #1e293b;
+  font-size: 13px;
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+.footer-disclaimer .highlight {
+  color: #10b981;
+  font-weight: 500;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: #0f172a;
+  font-size: 14px;
+  flex-wrap: wrap;
+  border-top: 1px solid #1e293b;
+}
+
+.footer-bottom .bottom-links a {
+  color: #38bdf8;
+  text-decoration: none;
+  margin: 0 8px;
+}
+
+.footer-bottom .bottom-links span {
+  color: #6b7280;
+}
+
+
+        /* Animation */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero-buttons, .features {
+                justify-content: center;
+            }
+
+            .hero p {
+                margin: 0 auto 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar-container {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .contact-info span {
+                margin-right: 10px;
+                margin-bottom: 5px;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px 0;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .features {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 12px 20px;
+            }
+        }
+        .floating-buttons {
+    position: fixed;
+    right: 10px;
+    bottom: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 999;
+  }
+
+  .floating-buttons a {
+    background-color: #f97316; /* orange */
+    color: white;
+    padding: 10px 12px;
+    text-decoration: none;
+    font-size: 20px;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+
+  .floating-buttons .email-btn {
+    background-color: #f97316;
+  }
+
+  .floating-buttons .call-btn {
+    background-color: #f97316;
+  }
+
+
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> Call us Tollfree: 1800-309-1902</span>
+                <span><i class="fas fa-envelope"></i> Email: info@settleloan.in</span>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+                <!-- Floating Contact Buttons -->
+         <div class="floating-buttons">
+            <a href="#" class="email-btn">✉️</a>
+            <a href="#" class="call-btn">📞</a>
+          </div>
+
+<!-- Header -->
+<header>
+    <div class="header-container">
+        <a href="#" class="logo">SETTLE<span>LOAN</span></a>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+
+            <li class="dropdown">
+                <a href="#">Services</a>
+                <ul class="dropdown-menu">
+                    <li><a href="Personal Loan Settlement.html">Personal Loan Settlement</a></li>
+                    <li><a href="Credit Card Loan Settlement.html">Credit Card Loan Settlement</a></li>
+                    <li><a href="Anti-Harassment Service.html">Anti-Harassment Service</a></li>
+                    <li><a href="Credit Score Builder.html">Credit Score Builder</a></li>
+                    <li><a href="Home Loan Settlement.html">Home Loan Settlement</a></li>
+                    <li><a href="Vehicle Loan Settlement.html">Vehicle Loan Settlement</a></li>
+                    <li><a href="Education Loan Settlement.html">Education Loan Settlement</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a href="#">Categories</a>
+                <ul class="dropdown-menu">
+                  <li><a href="One Time Settlement.html">One Time Settlement (OTS)</a></li>
+                  <li><a href="OTS With Credit Clearance.html">OTS With Credit Clearance</a></li>
+                  <li><a href="Structured Settlement.html">Structured Settlement</a></li>
+                  <li><a href="Structured Settlement With Cleared Clearance.html">Structured Settlement With Cleared Clearance</a></li>
+                  <li><a href="Moratorium Period Settlement.html">Moratorium Period Settlement</a></li>
+                  <li><a href="Reversed dues Settlement.html">Reversed dues Settlement</a></li>
+                  <li><a href="Statute Barred Settlement.html">Statute Barred Settlement</a></li>
+                  <li><a href="Prepayment Settlement.html">Prepayment Settlement</a></li>
+              </ul>
+            </li>
+                <li><a href="Testimonials.html">Testimonials</a></li>
+                
+                <li><a href="Careers.html">Careers</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+        </ul>
+
+        <button class="mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</header>
+
+    <!-- about hero -->
+    <section class="about-hero">
+        <div class="about-overlay">
+          <h1>Credit Score Builder</h1>
+        </div>
+      </section>
+      <!--cibil-score-section  -->
+      <section class="cibil-score-section">
+        <div class="text-center cibil-heading">
+          <h2>Are you asking yourself the question of how to improve your<br>CIBIL score after loan Settlement?</h2>
+          <p>Here are some details of our credit score builder service and suggestions on how to improve your credit score and keep it high.</p>
+        </div>
+      
+        <div class="cibil-content-box">
+          <div class="cibil-image">
+            <img src="image/csb1.jpg" alt="Woman checking credit score">
+          </div>
+          <div class="cibil-text">
+            <h3>How does credit score builder work?</h3>
+            <p>
+              Improving credit score is not an overnight task. As part of the process, we will assign a senior credit counsellor who will handhold you over 3–6 months or longer if required, to help you to take the right decisions and implement activities that will improve your score over time.
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- credit-service-section -->
+      <section class="credit-service-section">
+        <h2 class="section-title">Our credit score builder service includes the following:</h2>
+      
+        <div class="service-items-grid">
+          <div class="service-item">
+            <img src="image/csb-icn1.png" alt="Monthly tracking">
+            <p>Monthly tracking of your credit score<br>and detailed report</p>
+          </div>
+          <div class="service-item">
+            <img src="image/csb-icn2.png" alt="Improvement opportunities">
+            <p>Identification of improvement<br>opportunities</p>
+          </div>
+          <div class="service-item">
+            <img src="image/ccl3.jpg" alt="Advice">
+            <p>Advice on how to improve<br>credit score</p>
+          </div>
+          <div class="service-item">
+            <img src="image/csb-icn4.png" alt="Review financial decisions">
+            <p>Monthly review of financial decisions<br>and steps taken</p>
+          </div>
+          <div class="service-item">
+            <img src="image/csb-icn5.png" alt="Bank coordination">
+            <p>Coordination with banks/lenders<br>if necessary</p>
+          </div>
+          <div class="service-item">
+            <img src="image/csb-icn6.png" alt="Follow-up with CIBIL">
+            <p>Follow up with credit bureaus like<br>CIBIL where required</p>
+          </div>
+        </div>
+      </section>
+      <!-- tips-section -->
+      <section class="tips-section">
+        <div class="tips-container">
+          <h2>Tips on how to improve your credit score:</h2>
+      
+          <ol>
+            <li><strong>Keep your accounts active</strong><br>
+              You can use your credit card, even swiped for only a few bucks just to make sure that the account is in good health and there are no missed payments...
+            </li>
+      
+            <li><strong>Consolidate multiple loan accounts</strong><br>
+              In case you have multiple loan accounts, you can consider consolidating them into a single loan...
+            </li>
+      
+            <li><strong>Watch your score carefully and fix all errors</strong><br>
+              Regular checking is important. Credit bureaus receive this information from lenders or banks on a daily basis...
+            </li>
+      
+            <li><strong>Do not use your credit limit by more than half</strong><br>
+              The credit limit provided to you is based on your credit accounts that impact on your credit score...
+            </li>
+      
+            <li><strong>Maintain a healthy mix of secured and unsecured credit</strong><br>
+              If you have only credit cards and no secured loans, your profile appears to be at a risk for lenders...
+            </li>
+      
+            <li><strong>Keep an eye on your co-signed, guaranteed, and joint accounts on a regular basis</strong><br>
+              It is important to monitor such accounts even if they are not directly under your name...
+            </li>
+          </ol>
+      
+          <div class="tips-buttons">
+            <button class="btn-green">APPLY NOW</button>
+            <a href="#" class="btn-link">Video Meet</a>
+          </div>
+        </div>
+      </section>
+                        <!-- footer -->
+                        <footer class="site-footer">
+                            <div class="footer-top">
+                              <div class="footer-column">
+                                <h4>RESOURCES</h4>
+                                <ul>
+                                  <li><a href="#">Personal Loan</a></li>
+                                  <li><a href="#">Credit Card Loan</a></li>
+                                  <li><a href="#">Gold Loan</a></li>
+                                  <li><a href="#">Low CIBIL Score Loan</a></li>
+                                </ul>
+                              </div>
+                          
+                              <div class="footer-column">
+                                <h4>SITELINKS</h4>
+                                <ul>
+                                  <li><a href="#">Home</a></li>
+                                  <li><a href="#">About Us</a></li>
+                                  <li><a href="#">FAQ's</a></li>
+                                  <li><a href="#">Testimonials</a></li>
+                                  
+                                  <li><a href="#">Contact Us</a></li>
+                                  <li><a href="#">Careers</a></li>
+                                </ul>
+                              </div>
+                          
+                              <div class="footer-column">
+                                <h4>SERVICES</h4>
+                                <ul>
+                                  <li><a href="#">Personal Loan Settlement</a></li>
+                                  <li><a href="#">Credit Card Loan Settlement</a></li>
+                                  <li><a href="#">Anti-Harassment Service</a></li>
+                                  <li><a href="#">Credit Score Builder</a></li>
+                                  <li><a href="#">Home Loan Settlement</a></li>
+                                  <li><a href="#">Vehicle Loan Settlement</a></li>
+                                  <li><a href="#">Education Loan Settlement</a></li>
+                                </ul>
+                              </div>
+                          
+                              <div class="footer-column">
+                                <h4>CONTACT INFO</h4>
+                                <p><strong>Tollfree:</strong> 1800–309–1902</p>
+                                <p><strong>Email id:</strong> info@settleloan.in</p>
+                          
+                                <h4>WE ARE SOCIAL</h4>
+                                <div class="social-icons">
+                                  <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                  <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                  <a href="#"><i class="fab fa-instagram"></i></a>
+                                  <a href="#"><i class="fab fa-star"></i></a>
+                                  <a href="#"><i class="fab fa-youtube"></i></a>
+                                </div>
+                          
+                                <h4>DOWNLOAD OUR APP</h4>
+                                <div class="app-buttons">
+                                  <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+                                  <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store">
+                                </div>
+                              </div>
+                            </div>
+                          
+                            <div class="footer-disclaimer">
+                              <p>Disclaimer: Loan Settlement is at the discretion of the lenders and only they can issue settlement letters. We provide legal support and do not have any authority to issue such letters. Not all debts are eligible for loan settlement. You should consider loan settlement only if you are in financial distress and unable to pay your loan EMIs.</p>
+                              <p>Settleloan.in is committed to following the highest standards of governance in managing client information and providing professional support to our clients. In this endeavour, we work with several organizations to meet globally recognized norms. These include:
+                                <span class="highlight">CISA audit - TUV-SUD</span> |
+                                <span class="highlight">Credit Information - Experian</span> |
+                                <span class="highlight">Escrow Management - Orbis</span>
+                              </p>
+                            </div>
+                          
+                            <div class="footer-bottom">
+                              <p>© Lexresolve Services Private Limited. All Rights reserved.</p>
+                              <div class="bottom-links">
+                                <a href="#">Terms & Conditions</a>
+                                <span>|</span>
+                                <a href="#">Privacy Policy</a>
+                              </div>
+                            </div>
+                          </footer>
+                        </body>
+                        </html>
